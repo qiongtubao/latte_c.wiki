@@ -1,8 +1,17 @@
 1. [zmalloc模块](url)
 2. [sds模块]()
 3. [ae模块](https://github.com/qiongtubao/latte_c/wiki/ae%E6%A8%A1%E5%9D%97)
+   1. epoll(linux内核）
+   2. iouring(linux 5.x内核）
+   3. kqueue(mac os)
+   4. select(通用）
 4. [object模块]()
    1. vector
    2. list
    3. tree 
    4. dict
+5. [config模块]()
+   1. sds
+   2. int64
+   3. sds数组
+   4. 
