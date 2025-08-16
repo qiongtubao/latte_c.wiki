@@ -21,7 +21,7 @@
    2. list
    3. tree 
    4. dict
-5. [config模块]()
+5. [config模块](https://github.com/qiongtubao/latte_c/wiki/%E9%85%8D%E7%BD%AE%E6%A8%A1%E5%9D%97)
    1. 引入其他配置文件 
    2. 字符串
    3. 数字
