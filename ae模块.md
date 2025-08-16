@@ -34,3 +34,26 @@ void ae_main(ae_event_loop_t *eventLoop) {
 }
 
 ```
+关于ae_process_events  我们这里抓重点的讲
+
+```c
+int ae_process_events(ae_event_loop_t *eventLoop, int flags) {
+   int processed = 0;
+   ae_api_before_sleep();         //           获得事件之前 api触发事件
+   ae_do_before_sleep(eventLoop); //           用户定义的获得事件前触发的事件
+   numevents = ae_api_poll(eventLoop, tvp);    //获得事件 以及个数
+   ae_do_after_sleep(eventLoop);  //           用户定义的获得事件后触发的事件
+   for (j = 0; j < numevents; j++) {           //循环处理事件
+        ae_file_event_t *fe = &eventLoop->events[eventLoop->fired[j].fd]; //返回的事件存储在eventLoop->fired数组内
+        ...
+        fe->rfileProc(eventLoop,fd,fe->clientData,mask);   //触发用户定义的文件读事件
+        ...
+        fe->wfileProc(eventLoop,fd,fe->clientData,mask);   //触发用户定义的写事件
+        processed++;
+   } 
+   ae_api_after_sleep(eventLoop);              // 事件处理完后的触发的事件
+   processed += process_time_events(eventLoop);//处理定时器事件
+   return processed;                           //返回处理的事件个数
+}
+```
+
