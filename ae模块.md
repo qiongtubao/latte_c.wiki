@@ -15,3 +15,22 @@ ae_main(el);                                     //这里是一直while 循环�
 ae_event_loop_delete(el);                        //释放掉事件循环对象
 
 ```
+
+关于添加定时事件，文件事件，睡前，睡后事件 这里就不过多介绍了
+
+这里主要了解ae_main函数  （ae的一切）
+
+```c
+#define AE_FILE_EVENTS (1<<0)
+#define AE_TIME_EVENTS (1<<1)
+#define AE_ALL_EVENTS (AE_FILE_EVENTS|AE_TIME_EVENTS)
+void ae_main(ae_event_loop_t *eventLoop) {
+    eventLoop->stop = 0;
+    while (!eventLoop->stop) {                                       //一直循环
+        ae_process_events(eventLoop, AE_ALL_EVENTS|
+                                   AE_CALL_BEFORE_SLEEP|
+                                   AE_CALL_AFTER_SLEEP);             //处理事件包括 文件事件 | 定时器 | 睡前 | 睡后  事件 
+    }
+}
+
+```
