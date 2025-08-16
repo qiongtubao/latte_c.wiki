@@ -1,10 +1,21 @@
 1. [zmalloc模块](url)
+   1. api定义
+   2. 底层实现
+      1. glibc
+      2. jemalloc
 2. [sds模块]()
 3. [ae模块](https://github.com/qiongtubao/latte_c/wiki/ae%E6%A8%A1%E5%9D%97)
-   1. epoll(linux内核）
-   2. iouring(linux 5.x内核）
-   3. kqueue(mac os)
-   4. select(通用）
+   1. 事件
+      1. 文件事件（主要是网络）
+      2. 定时事件
+   2. 整体流程和用法
+   3. api定义
+      1.
+   3. api底层实现
+      1. epoll(linux内核）
+      2. iouring(linux 5.x内核）
+      3. kqueue(mac os)
+      4. select(通用）
 4. [object模块]()
    1. vector
    2. list
